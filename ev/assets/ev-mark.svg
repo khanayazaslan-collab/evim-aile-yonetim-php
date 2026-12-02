@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="title desc">
+  <title id="title">Evim</title>
+  <desc id="desc">Koyu lacivert zemin üzerinde zümrüt ev çatısı ve EV monogramı</desc>
+  <rect width="48" height="48" rx="12" fill="#162840"/>
+  <path d="M9 22.5 24 10l15 12.5v14.3a2.7 2.7 0 0 1-2.7 2.7H11.7A2.7 2.7 0 0 1 9 36.8V22.5Z" fill="#13856d"/>
+  <path d="M14 24h20v12H14z" fill="#f8fbfa" opacity=".97"/>
+  <path d="M17 28h11M17 32h8" stroke="#162840" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M30.3 27.5v5.2c0 1.3-1.1 2.3-2.4 2.3h-1.5c-1.3 0-2.4-1-2.4-2.3v-5.2" fill="none" stroke="#162840" stroke-width="1.7" stroke-linecap="round"/>
+</svg>

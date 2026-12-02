@@ -1,0 +1,11 @@
+Options -Indexes
+DirectoryIndex index.php
+
+# Ödev paketi yalnız aynı bilgisayarda kullanılmak üzere tasarlanmıştır.
+<IfModule mod_authz_core.c>
+    Require local
+</IfModule>
+
+<FilesMatch "(^\.|\.(sql|log|bak|ini|md|txt|zip|lock|guard)$)">
+    Require all denied
+</FilesMatch>

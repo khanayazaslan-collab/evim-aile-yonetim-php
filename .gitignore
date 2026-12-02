@@ -1,0 +1,16 @@
+/config.php
+/ev/config/config.php
+*.log
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+*.sql.gz
+.env
+.env.*
+!.env.example
+/vendor/
+/ev/uploads/
+/ev/storage/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,19 @@
+# Kontrol ve deneme notları
+
+Bu proje, 3 Kasım 2026 tarihinde Linux Sandbox üzerinde PHP 8.3.6 ve MariaDB 10.11.14 kullanılarak denenmiştir. Test veritabanı ayrı `ev_yonetim_test` veritabanıdır; kullanıcının bilgisayarına veya gerçek aile verisine erişilmemiştir. Windows/WampServer kurulumu fiziksel olarak doğrulanmamıştır.
+
+İlk HTTP entegrasyon turunda 48 kontrol başarılı oldu. Kontroller ilk yönetici ve örnek verilerin kurulmasını, kurulumun tekrar kapalı olmasını, Host alanıyla kurulum erişiminin engellenmesini, tüm 13 uygulama sayfasının açılmasını ve özel klasörlerin 403 dönmesini kapsadı. Ayrıca CSRF olmadan yazma reddi, üyenin yönetici sayfaları ve bütçe işlemine erişememesi, özel giderin yöneticiden de gizlenmesi, yetkisiz özel gider silmenin reddi ve CSV görünürlük filtresi kontrol edildi.
+
+İş akışında saklanan HTML'in kaçışlanması, 31 Ocak tarihli aylık görevin 28 Şubat'a taşınması, aynı tamamlama işleminin tekrar görev çoğaltmaması, atanmayan üyenin durumu değiştirememesi, az stoktan alışverişe mükerrer eklemenin engellenmesi, satın almanın stok ve gideri yalnız bir kez güncellemesi, fatura ödemesinin yalnız bir gider oluşturması ve bağlı fatura giderinin silinememesi denendi. Yemek malzemesi aktarımı, takvim etkinliği, bakım tamamlama, CSV formül kaçışlaması, yöneticinin kendini pasifleştirememesi, parola sıfırlamanın oturumu geçersizleştirmesi, giriş deneme kayıtları ve denetim kaydında özel gider başlığı bulunmaması da kontrol edildi.
+
+Ardından dar kapsamlı 12 takip kontrolü geçti: tamamlanan görevin yeniden açılamaması ve tekrar çoğaltmaması, tekrar için tarih zorunluluğu, stok/alışveriş birim uyumsuzluğunda işlem geri alma, kısa parolanın reddi, parola değişince kendi oturumunun sürmesi ve diğer oturumun düşmesi, çıkış, anonim yazma reddi ve temel SQL enjeksiyonu örneğiyle giriş yapılamaması. İki başarılı giriş kontrolü bu sayıya dahildir.
+
+Tüm uygulama PHP dosyaları `php -l`, JavaScript `node --check` ile sözdizimi kontrolünden geçmiştir. Bu kontroller kapsamlı sızma testi, eşzamanlı yük testi, erişilebilirlik denetimi, tarayıcılar arası görsel test veya bağımsız sertifikasyon değildir. Apache `.htaccess` dosyaları teslim edilmiştir; burada HTTP denemeleri PHP test yönlendiricisi ile yapılmış olup gerçek Windows Apache davranışı kullanıcı kurulumunda ayrıca kontrol edilmelidir.
+
+Kaynak testler `tests/integration.py` ve `tests/regression.py` içindedir. Normal kullanıcı bunları çalıştırmak zorunda değildir. Testler yalnız ayrı boş test veritabanı ve loopback geliştirme sunucusu içindir; canlı verilere karşı kullanılmamalıdır.
+
+Salt okunur kod incelemesinde bulunan dört somut sorun da düzeltildi: eşzamanlı yönetici pasifleştirme transaction/kilit ve kilit altında yeniden yetki kontrolüne alındı; test yönlendiricisi varsayılan olarak loopback dışını reddediyor; ana panel etkinlikleri dahil tüm gündemi tarihe göre sıralıyor; görev ve takvim tarihleri ortak gecikmiş/yaklaşan etiketini kullanıyor. Bunlar için 8 ek dar kontrol geçti; iki PHP işlemiyle yönetici yarışı da ayrıca denendi. Bu ek kontroller tam yük testi değildir.
+
+## Windows hızlı kurulum ek paketi
+
+Windows 10/11 PowerShell betikleri, WampServer klasörü bulma, çift tıklama BAT yolları, boş root parola kabulü, şema için açık veritabanı seçimi, asgari uygulama hesabı yetkileri, istemci hata çıktısından parola/SQL sızmasını önleme, UTF-8 BOM/CRLF ve ZIP özel dosya dışlaması açısından statik olarak kontrol edildi. Salt okunur ek kod incelemesi yapıldı. İlk açılış hazır kontrolü doğrudan `/ev/install.php` sayfasını kullanır. Başlatıcı Microsoft Edge varsa `--app` penceresiyle, yoksa varsayılan tarayıcıyla açar. Bunlar gerçek Windows veya PowerShell çalıştırma testi değildir; bu ortamda Windows/WampServer bulunmadığından otomatik kurulum çalışma zamanı doğrulanmadı. Önceki PHP uygulama testleri bu betiklerin Windows'ta çalıştığını kanıtlamaz.
